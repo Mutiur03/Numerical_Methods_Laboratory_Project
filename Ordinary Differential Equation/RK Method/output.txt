@@ -1,0 +1,6 @@
+dy/dx=x+y^2
+
+When for x = 0 we get y = 1 then 
+Value of y  over the intervel [0.000000, 0.200000] is: 1.273563
+with a step size 0.100000
+

@@ -77,5 +77,5 @@ int main()
         fout << fixed << setprecision(2) << "x = " << xpred << " => y = " << a + b * xpred << endl;
     }
     fout << endl;
-    cout << "Wrote output to '" << outfile << endl;
+    cout << "Wrote output to " << outfile << endl;
 }

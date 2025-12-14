@@ -144,5 +144,5 @@ int main()
 
     fout << endl;
 
-    cout << "Wrote output to '" << outfile << "'" << endl;
+    cout << "Wrote output to " << outfile << "'" << endl;
 }
