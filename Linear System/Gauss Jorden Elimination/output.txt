@@ -1,0 +1,28 @@
+Input: n = 3
+Equations:
+2.00x1 + 1.00x2 - 1.00x3 = 8.00
+-3.00x1 - 1.00x2 + 2.00x3 = -11.00
+-2.00x1 + 1.00x2 + 2.00x3 = -3.00
+
+Output: Unique solution
+Solution:
+x1 = 2.00
+x2 = 3.00
+x3 = -1.00
+
+Input: n = 3
+Equations:
+1.00x1 + 2.00x2 + 3.00x3 = 4.00
+2.00x1 + 4.00x2 + 6.00x3 = 8.00
+3.00x1 + 6.00x2 + 9.00x3 = 12.00
+
+Output: Infinite solutions (underdetermined system)
+
+Input: n = 3
+Equations:
+1.00x1 - 2.00x2 + 1.00x3 = 0.00
+2.00x1 - 4.00x2 + 2.00x3 = 1.00
+3.00x1 - 6.00x2 + 3.00x3 = 2.00
+
+Output: Inconsistent system (no solutions)
+
