@@ -1,0 +1,5 @@
+Lower Limit: 0
+Upper Limit: 4.5
+Value of h: 0.5
+Answer: 6.32902
+

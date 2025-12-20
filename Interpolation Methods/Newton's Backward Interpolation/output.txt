@@ -1,0 +1,7 @@
+For this input:
+n = 4
+Values of x : 3 5 7 9
+Values of y: 180 150 120 90
+Determined Value : 8
+Answer: 105
+
