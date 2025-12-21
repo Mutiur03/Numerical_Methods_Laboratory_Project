@@ -1,0 +1,43 @@
+The function is : x^3 -6x^2 + 11x-6
+
+The Derivative is : 3x^2 -12x+ 11
+
+Iteration for Root 1
+Iteration number: 1
+Current x value : 0.87541
+f(x) = -0.297682 and f'(x) = 2.79411
+Iteration number: 2
+Current x value : 0.981949
+f(x) = -0.0370851 and f'(x) = 2.10928
+Iteration number: 3
+Current x value : 0.999531
+f(x) = -0.00093867 and f'(x) = 2.00281
+
+
+Root 1: 1
+Search interval for root 1 = [ 0.6, 1.05 ] 
+
+Iteration for Root 2
+Iteration number: 1
+Current x value : 2.00025
+f(x) = -0.000251889 and f'(x) = -1
+
+
+Root 2: 2
+Search interval for root 2 = [ 1.95, 2.4 ] 
+
+Iteration for Root 3
+Iteration number: 1
+Current x value : 3.05203
+f(x) = 0.112332 and f'(x) = 2.32033
+Iteration number: 2
+Current x value : 3.00362
+f(x) = 0.00728361 and f'(x) = 2.02177
+Iteration number: 3
+Current x value : 3.00002
+f(x) = 3.90302e-05 and f'(x) = 2.00012
+
+
+Root 3: 3
+Search interval for root 3 = [ 2.85, 3.3 ] 
+
