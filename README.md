@@ -120,18 +120,202 @@
 [Add your theory content here]
 
 #### Gauss Elimination Code
-```
-# Add your code here
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+void gauss(int n, vector<vector<double>> &a, ostream &fout)
+{
+    for (int i = 0; i < n; i++)
+    {
+        int mx = i;
+        for (int j = i + 1; j < n; j++)
+        {
+            if (abs(a[mx][i]) < abs(a[j][i]))
+            {
+                mx = j;
+            }
+        }
+        swap(a[mx], a[i]);
+        if (abs(a[i][i]) < 1e-15)
+            continue;
+        for (int j = i + 1; j < n; j++)
+        {
+            double rat = a[j][i] / a[i][i];
+            for (int k = 0; k <= n; k++)
+            {
+                a[j][k] -= (rat * a[i][k]);
+            }
+        }
+    }
+    int ranka = n, rankah = n;
+    for (int i = 0; i < n; i++)
+    {
+        int nonzero = 0;
+        for (int j = 0; j < n; j++)
+        {
+            if (abs(a[i][j]) > 1e-15)
+                nonzero++;
+        }
+        if (!nonzero)
+            ranka--;
+        if (!nonzero && abs(a[i][n]) < 1e-15)
+            rankah--;
+    }
+    fout << "Output: ";
+    if (ranka != rankah)
+    {
+        fout << "Inconsistent system (no solutions)" << endl
+             << endl;
+        return;
+    }
+    else if (ranka != n)
+    {
+        fout << "Infinite solutions (underdetermined system)" << endl
+             << endl;
+        return;
+    }
+    else
+        fout << "Unique solution" << endl;
+
+    vector<double> ans(n);
+    for (int i = n - 1; i >= 0; i--)
+    {
+        double c = a[i][n];
+        for (int j = i + 1; j < n; j++)
+        {
+            c -= (ans[j] * a[i][j]);
+        }
+        ans[i] = (c / a[i][i]);
+    }
+
+    fout << fixed << setprecision(2);
+    fout << "Solution:" << endl;
+    for (int i = 0; i < n; ++i)
+    {
+        fout << "x" << (i + 1) << " = " << ans[i] << endl;
+    }
+    fout << endl;
+}
+int main()
+{
+    string infile = "input.txt";
+    string outfile = "output.txt";
+    ifstream fin(infile);
+    ofstream fout(outfile, ios::app);
+    if (!fin)
+    {
+        cerr << "Error: failed to open " << infile << " for reading" << endl;
+        return 1;
+    }
+    if (!fout)
+    {
+        cerr << "Error: failed to open " << outfile << " for writing" << endl;
+        return 1;
+    }
+
+    int n;
+    while (fin >> n)
+    {
+        vector<vector<double>> a(n, vector<double>(n + 1));
+        for (int i = 0; i < n; i++)
+        {
+            for (int j = 0; j <= n; j++)
+            {
+                if (!(fin >> a[i][j]))
+                {
+                    cerr << "Insufficient matrix data in input" << endl;
+                    return 1;
+                }
+            }
+        }
+        fout << "Input: ";
+        fout << "n = " << n << endl;
+        fout << fixed << setprecision(2);
+        fout << "Equations:" << endl;
+        const double EPS = 1e-15;
+        for (int i = 0; i < n; ++i)
+        {
+            bool firstTerm = true;
+            for (int j = 0; j < n; ++j)
+            {
+                double coeff = a[i][j];
+                if (abs(coeff) <= EPS)
+                    continue;
+
+                if (firstTerm)
+                {
+                    if (coeff < 0)
+                        fout << "-";
+                    fout << abs(coeff) << "x" << (j + 1);
+                    firstTerm = false;
+                }
+                else
+                {
+                    if (coeff < 0)
+                        fout << " - " << abs(coeff) << "x" << (j + 1);
+                    else
+                        fout << " + " << coeff << "x" << (j + 1);
+                }
+            }
+            if (firstTerm)
+            {
+                fout << "0";
+            }
+            fout << " = " << a[i][n] << endl;
+        }
+        fout << endl;
+        gauss(n, a, fout);
+    }
+    cout << "Wrote output to " << outfile << endl;
+}
+
 ```
 
 #### Gauss Elimination Input
 ```
-[Add your input format here]
+3
+2 1 -1 8
+-3 -1 2 -11
+-2 1 2 -3
+3
+1 2 3 4
+2 4 6 8
+3 6 9 12
+3
+1 -2 1 0
+2 -4 2 1
+3 -6 3 2
 ```
 
 #### Gauss Elimination Output
 ```
-[Add your output format here]
+Input: n = 3
+Equations:
+2.00x1 + 1.00x2 - 1.00x3 = 8.00
+-3.00x1 - 1.00x2 + 2.00x3 = -11.00
+-2.00x1 + 1.00x2 + 2.00x3 = -3.00
+
+Output: Unique solution
+Solution:
+x1 = 2.00
+x2 = 3.00
+x3 = -1.00
+
+Input: n = 3
+Equations:
+1.00x1 + 2.00x2 + 3.00x3 = 4.00
+2.00x1 + 4.00x2 + 6.00x3 = 8.00
+3.00x1 + 6.00x2 + 9.00x3 = 12.00
+
+Output: Infinite solutions (underdetermined system)
+
+Input: n = 3
+Equations:
+1.00x1 - 2.00x2 + 1.00x3 = 0.00
+2.00x1 - 4.00x2 + 2.00x3 = 1.00
+3.00x1 - 6.00x2 + 3.00x3 = 2.00
+
+Output: Inconsistent system (no solutions)
 ```
 
 ---
@@ -142,18 +326,178 @@
 [Add your theory content here]
 
 #### Gauss Jordan Code
-```
-# Add your code here
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+void gaussJordan(int n, vector<vector<double>> &a, ostream &fout)
+{
+    const double EPS = 1e-15;
+    for (int i = 0; i < n; i++)
+    {
+        int mx = i;
+        for (int j = i + 1; j < n; j++)
+            if (abs(a[j][i]) > abs(a[mx][i]))
+                mx = j;
+        swap(a[i], a[mx]);
+        if (abs(a[i][i]) < EPS)
+            continue;
+        double pivot = a[i][i];
+        for (int j = 0; j <= n; j++)
+            a[i][j] /= pivot;
+        for (int j = 0; j < n; j++)
+        {
+            if (j == i)
+                continue;
+            double factor = a[j][i];
+            for (int k = 0; k <= n; k++)
+                a[j][k] -= factor * a[i][k];
+        }
+    }
+    int rankA = n, rankAug = n;
+    for (int i = 0; i < n; i++)
+    {
+        int nonzero = 0;
+        for (int j = 0; j < n; j++)
+            if (abs(a[i][j]) > EPS)
+                nonzero++;
+        if (!nonzero)
+            rankA--;
+        if (!nonzero && abs(a[i][n]) < EPS)
+            rankAug--;
+    }
+    fout << "Output: ";
+    if (rankA != rankAug)
+    {
+        fout << "Inconsistent system (no solutions)" << endl
+             << endl;
+        return;
+    }
+    else if (rankA != n)
+    {
+        fout << "Infinite solutions (underdetermined system)" << endl
+             << endl;
+        return;
+    }
+    else
+        fout << "Unique solution" << endl;
+    fout << fixed << setprecision(2);
+    fout << "Solution:" << endl;
+    for (int i = 0; i < n; ++i)
+        fout << "x" << (i + 1) << " = " << a[i][n] << endl;
+    fout << endl;
+}
+int main()
+{
+    string infile = "input.txt";
+    string outfile = "output.txt";
+    ifstream fin(infile);
+    ofstream fout(outfile, ios::app);
+    if (!fin)
+    {
+        cerr << "Error: failed to open " << infile << " for reading" << endl;
+        return 1;
+    }
+    if (!fout)
+    {
+        cerr << "Error: failed to open " << outfile << " for writing" << endl;
+        return 1;
+    }
+    int n;
+    while (fin >> n)
+    {
+        vector<vector<double>> a(n, vector<double>(n + 1));
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j <= n; j++)
+                if (!(fin >> a[i][j]))
+                {
+                    cerr << "Insufficient matrix data in input" << endl;
+                    return 1;
+                }
+        fout << "Input: ";
+        fout << "n = " << n << endl;
+        fout << fixed << setprecision(2);
+        fout << "Equations:" << endl;
+        for (int i = 0; i < n; ++i)
+        {
+            bool firstTerm = true;
+            for (int j = 0; j < n; ++j)
+            {
+                double coeff = a[i][j];
+                if (abs(coeff) <= 1e-15)
+                    continue;
+
+                if (firstTerm)
+                {
+                    if (coeff < 0)
+                        fout << "-";
+                    fout << abs(coeff) << "x" << (j + 1);
+                    firstTerm = false;
+                }
+                else
+                {
+                    if (coeff < 0)
+                        fout << " - " << abs(coeff) << "x" << (j + 1);
+                    else
+                        fout << " + " << coeff << "x" << (j + 1);
+                }
+            }
+            if (firstTerm)
+                fout << "0";
+            fout << " = " << a[i][n] << endl;
+        }
+        fout << endl;
+        gaussJordan(n, a, fout);
+    }
+    cout << "Wrote output to " << outfile << endl;
+}
+
 ```
 
 #### Gauss Jordan Input
 ```
-[Add your input format here]
+3
+2 1 -1 8
+-3 -1 2 -11
+-2 1 2 -3
+3
+1 2 3 4
+2 4 6 8
+3 6 9 12
+3
+1 -2 1 0
+2 -4 2 1
+3 -6 3 2
 ```
 
 #### Gauss Jordan Output
 ```
-[Add your output format here]
+Input: n = 3
+Equations:
+2.00x1 + 1.00x2 - 1.00x3 = 8.00
+-3.00x1 - 1.00x2 + 2.00x3 = -11.00
+-2.00x1 + 1.00x2 + 2.00x3 = -3.00
+
+Output: Unique solution
+Solution:
+x1 = 2.00
+x2 = 3.00
+x3 = -1.00
+
+Input: n = 3
+Equations:
+1.00x1 + 2.00x2 + 3.00x3 = 4.00
+2.00x1 + 4.00x2 + 6.00x3 = 8.00
+3.00x1 + 6.00x2 + 9.00x3 = 12.00
+
+Output: Infinite solutions (underdetermined system)
+
+Input: n = 3
+Equations:
+1.00x1 - 2.00x2 + 1.00x3 = 0.00
+2.00x1 - 4.00x2 + 2.00x3 = 1.00
+3.00x1 - 6.00x2 + 3.00x3 = 2.00
+
+Output: Inconsistent system (no solutions)
 ```
 
 ---
@@ -368,18 +712,111 @@
 [Add your theory content here]
 
 #### Least Square Regression Method For Linear Equations Code
-```
-# Add your code here
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+pair<double, double> linear(int n, vector<double> &x, vector<double> &y)
+{
+    double xi = 0, yi = 0, xiyi = 0, xi2 = 0;
+    for (int i = 0; i < n; i++)
+    {
+        xi += x[i];
+        yi += y[i];
+        xiyi += x[i] * y[i];
+        xi2 += x[i] * x[i];
+    }
+    double b = ((n * xiyi) - (xi * yi)) / ((n * (xi2)) - ((xi) * (xi)));
+    double a = (yi - b * xi) / n;
+    return {a, b};
+}
+int main()
+{
+    string infile = "input.txt";
+    string outfile = "output.txt";
+    ifstream fin(infile);
+    ofstream fout(outfile, ios::app);
+    if (!fin)
+    {
+        cerr << "Error: failed to open " << infile << " for reading" << endl;
+        return 1;
+    }
+    if (!fout)
+    {
+        cerr << "Error: failed to open " << outfile << " for writing" << endl;
+        return 1;
+    }
+    int n;
+    if (!(fin >> n))
+    {
+        cerr << "Error: failed to read n from " << infile << endl;
+        return 1;
+    }
+    vector<double> x(n), y(n);
+    for (int i = 0; i < n; i++)
+        fin >> x[i];
+    for (int i = 0; i < n; i++)
+        fin >> y[i];
+    fout << "For this input:" << endl;
+    fout << "n = " << n << endl;
+    fout << "x: ";
+    for (int i = 0; i < n; ++i)
+    {
+        fout << x[i];
+        if (i + 1 < n)
+            fout << " ";
+    }
+    fout << endl;
+    fout << "y: ";
+    for (int i = 0; i < n; ++i)
+    {
+        fout << y[i];
+        if (i + 1 < n)
+            fout << " ";
+    }
+    fout << endl;
+
+    auto o = linear(n, x, y);
+    double a = o.first, b = o.second;
+    fout << fixed << setprecision(2) << "Output: y = " << a << " + " << b << "x" << endl;
+    double xpred;
+    bool anyPred = false;
+    while (fin >> xpred)
+    {
+        if (!anyPred)
+        {
+            fout << "Prediction:" << endl;
+            anyPred = true;
+        }
+        fout << fixed << setprecision(2) << "x = " << xpred << " => y = " << a + b * xpred << endl;
+    }
+    fout << endl;
+    cout << "Wrote output to " << outfile << endl;
+}
 ```
 
 #### Least Square Regression Method For Linear Equations Input
 ```
-[Add your input format here]
+5
+1 2 3 4 5
+5 8 11 14 17
+6
+7
+8
+9
 ```
 
 #### Least Square Regression Method For Linear Equations Output
 ```
-[Add your output format here]
+For this input:
+n = 5
+x: 1 2 3 4 5
+y: 5 8 11 14 17
+Output: y = 2.00 + 3.00x
+Prediction:
+x = 6.00 => y = 20.00
+x = 7.00 => y = 23.00
+x = 8.00 => y = 26.00
+x = 9.00 => y = 29.00
 ```
 
 ---
@@ -390,18 +827,112 @@
 [Add your theory content here]
 
 #### Least Square Regression Method For Transcendental Equations Code
-```
-# Add your code here
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+pair<double, double> linear(int n, vector<double> &x, vector<double> &y)
+{
+    double xi = 0, yi = 0, xiyi = 0, xi2 = 0;
+    for (int i = 0; i < n; i++)
+    {
+        xi += x[i];
+        yi += y[i];
+        xiyi += x[i] * y[i];
+        xi2 += x[i] * x[i];
+    }
+    double b = ((n * xiyi) - (xi * yi)) / ((n * (xi2)) - ((xi) * (xi)));
+    double a = (yi - b * xi) / n;
+    return {a, b};
+}
+int main()
+{
+    string infile = "input.txt";
+    string outfile = "output.txt";
+    ifstream fin(infile);
+    ofstream fout(outfile, ios::app);
+    if (!fin)
+    {
+        cerr << "Error: failed to open " << infile << " for reading" << endl;
+        return 1;
+    }
+    if (!fout)
+    {
+        cerr << "Error: failed to open " << outfile << " for writing" << endl;
+        return 1;
+    }
+    int n;
+    if (!(fin >> n))
+    {
+        cerr << "Error: failed to read n from " << infile << endl;
+        return 1;
+    }
+    vector<double> x(n), y(n), z(n);
+    for (int i = 0; i < n; i++)
+        fin >> z[i];
+    for (int i = 0; i < n; i++)
+        x[i] = exp(z[i] / 4);
+    for (int i = 0; i < n; i++)
+        fin >> y[i];
+    fout << "For this input:" << endl;
+    fout << "n = " << n << endl;
+    fout << "z: ";
+    for (int i = 0; i < n; ++i)
+    {
+        fout << z[i];
+        if (i + 1 < n)
+            fout << " ";
+    }
+    fout << endl;
+    fout << "y: ";
+    for (int i = 0; i < n; ++i)
+    {
+        fout << y[i];
+        if (i + 1 < n)
+            fout << " ";
+    }
+    fout << endl;
+    auto o = linear(n, x, y);
+    double a = o.first, b = o.second;
+    fout << fixed << setprecision(2) << "Output y = " << a << " + " << b << "* e^(z/4)" << endl;
+    double zpred;
+    bool anyPred = false;
+    while (fin >> zpred)
+    {
+        if (!anyPred)
+        {
+            fout << "Prediction:" << endl;
+            anyPred = true;
+        }
+        fout << fixed << setprecision(2) << "x = " << zpred << " => y = " << a + b * exp(zpred / 4) << endl;
+    }
+    fout << endl;
+    cout << "Wrote output to " << outfile << endl;
+}
 ```
 
 #### Least Square Regression Method For Transcendental Equations Input
 ```
-[Add your input format here]
+5
+1 2 3 4 5
+50 80 96 120 145
+6
+7
+8
+9
 ```
 
 #### Least Square Regression Method For Transcendental Equations Output
 ```
-[Add your output format here]
+For this input:
+n = 5
+z: 1 2 3 4 5
+y: 50 80 96 120 145
+Output y = 5.75 + 41.06* e^(z/4)
+Prediction:
+x = 6.00 => y = 189.76
+x = 7.00 => y = 242.03
+x = 8.00 => y = 309.13
+x = 9.00 => y = 395.30
 ```
 
 ---
@@ -412,18 +943,172 @@
 [Add your theory content here]
 
 #### Least Square Regression Method For Polynomial Equations Code
-```
-# Add your code here
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+double pro(double x, int n)
+{
+    double temp = 1;
+    for (int i = 0; i < n; i++)
+    {
+        temp *= x;
+    }
+    return temp;
+}
+vector<double> gauss(vector<vector<double>> &a, vector<double> &b)
+{
+    int n = a.size();
+    for (int i = 0; i < n; i++)
+    {
+        int pivot = i;
+        for (int j = i + 1; j < n; j++)
+        {
+            if (fabs(a[j][i]) > fabs(a[pivot][i]))
+            {
+                pivot = j;
+            }
+        }
+
+        swap(a[i], a[pivot]);
+        swap(b[i], b[pivot]);
+
+        for (int j = i + 1; j < n; j++)
+        {
+            double v = a[j][i] / a[i][i];
+            for (int k = i; k < n; k++)
+            {
+                a[j][k] -= (v * a[i][k]);
+            }
+            b[j] -= (v * b[i]);
+        }
+    }
+    vector<double> ans(n, 0);
+    for (int i = n - 1; i >= 0; i--)
+    {
+        double sum = b[i];
+        for (int j = i + 1; j < n; j++)
+        {
+            sum -= (ans[j] * a[i][j]);
+        }
+        sum = sum / a[i][i];
+        ans[i] = sum;
+    }
+    return ans;
+}
+vector<double> poly(vector<double> &x, vector<double> &y, int d)
+{
+    vector<vector<double>> a(d + 1, vector<double>(d + 1, 0));
+    vector<double> b(d + 1, 0);
+    int n = d + 1;
+    for (int row = 0; row < n; row++)
+    {
+        for (int col = 0; col < n; col++)
+        {
+            for (int i = 0; i < x.size(); i++)
+            {
+                a[row][col] += pro(x[i], row + col);
+            }
+        }
+        for (int i = 0; i < x.size(); i++)
+        {
+            b[row] += (pro(x[i], row) * y[i]);
+        }
+    }
+    return gauss(a, b);
+}
+int main()
+{
+    string infile = "input.txt";
+    string outfile = "output.txt";
+    ifstream fin(infile);
+    ofstream fout(outfile, ios::app);
+    if (!fin)
+    {
+        cerr << "Error: failed to open " << infile << " for reading" << endl;
+        return 1;
+    }
+    if (!fout)
+    {
+        cerr << "Error: failed to open " << outfile << " for writing" << endl;
+        return 1;
+    }
+    int d, n;
+    if (!(fin >> d >> n))
+    {
+        cerr << "Error: failed to read degree and n from " << infile << endl;
+        return 1;
+    }
+    vector<double> x(n), y(n), ans;
+    for (int i = 0; i < n; i++)
+        fin >> x[i];
+    for (int i = 0; i < n; i++)
+        fin >> y[i];
+    ans = poly(x, y, d);
+    fout << "For this input:" << endl;
+    fout << "d = " << d << " n = " << n << endl;
+    fout << "x: ";
+    for (int i = 0; i < n; ++i)
+    {
+        fout << x[i];
+        if (i + 1 < n)
+            fout << " ";
+    }
+    fout << endl;
+    fout << "y: ";
+    for (int i = 0; i < n; ++i)
+    {
+        fout << y[i];
+        if (i + 1 < n)
+            fout << " ";
+    }
+    fout << endl;
+    fout << "Coefficients: ";
+    for (auto it : ans)
+        fout << it << " ";
+    fout << endl;
+    double xpred;
+    bool anyPred = false;
+    while (fin >> xpred)
+    {
+        if (!anyPred)
+        {
+            fout << "Prediction:" << endl;
+            anyPred = true;
+        }
+        double ypred = 0.0;
+        for (int i = 0; i <= d; ++i)
+            ypred += ans[i] * pro(xpred, i);
+        fout << fixed << setprecision(4) << "x = " << xpred << " => y = " << ypred << endl;
+    }
+    fout << endl;
+    cout << "Wrote output to " << outfile << "'" << endl;
+}
 ```
 
 #### Least Square Regression Method For Polynomial Equations Input
 ```
-[Add your input format here]
+2 5
+1 2 3 4 5
+6 11 18 27 38
+6
+7
+8
+9
 ```
 
 #### Least Square Regression Method For Polynomial Equations Output
 ```
-[Add your output format here]
+For this input:
+d = 2 n = 5
+x: 1 2 3 4 5
+y: 6 11 18 27 38
+Coefficients: 3 2 1 
+Prediction:
+x = 6.0000 => y = 51.0000
+x = 7.0000 => y = 66.0000
+x = 8.0000 => y = 83.0000
+x = 9.0000 => y = 102.0000
 ```
 
 ---
@@ -436,18 +1121,68 @@
 [Add your theory content here]
 
 #### Runge Kutta Code
-```
-# Add your code here
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+double f(double x, double y)
+{
+    return x + pow(y, 2);
+}
+double rungeKutta(double x0, double y0, double h, double xTarget)
+{
+    double x = x0;
+    double y = y0;
+    while (x < xTarget)
+    {
+        double k1 = h * f(x, y);
+        double k2 = h * f(x + h / 2, y + k1 / 2);
+        double k3 = h * f(x + h / 2, y + k2 / 2);
+        double k4 = h * f(x + h, y + k3);
+        y = y + (k1 + 2 * k2 + 2 * k3 + k4) / 6;
+        x = x + h;
+    }
+    return y;
+}
+int main()
+{
+    string infile = "input.txt";
+    string outfile = "output.txt";
+    ifstream fin(infile);
+    ofstream fout(outfile, ios::app);
+    if (!fin)
+    {
+        cerr << "Error: failed to open " << infile << " for reading" << endl;
+        return 1;
+    }
+    if (!fout)
+    {
+        cerr << "Error: failed to open " << outfile << " for writing" << endl;
+        return 1;
+    }
+    double x0, y0, h, xTarget;
+    fin >> x0 >> y0 >> h >> xTarget;
+    double result = rungeKutta(x0, y0, h, xTarget);
+    fout << "When for x = " << x0 << " we get y = " << y0 << " then " << endl;
+    fout << fixed << setprecision(6);
+    fout << "Value of y " << " over the intervel [" << x0 << ", " << xTarget << "] is: " << result << endl
+         << "with a step size " << h << endl
+         << endl;
+    cout << "Wrote output to " << outfile << endl;
+}
 ```
 
 #### Runge Kutta Input
 ```
-[Add your input format here]
+0 1
+0.1
+0.2
 ```
 
 #### Runge Kutta Output
 ```
-[Add your output format here]
+When for x = 0 we get y = 1 then 
+Value of y  over the intervel [0.000000, 0.200000] is: 1.273563
+with a step size 0.100000
 ```
 
 ---
