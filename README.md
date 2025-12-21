@@ -117,7 +117,26 @@
 ### Gauss Elimination Method
 
 #### Gauss Elimination Theory
-[Add your theory content here]
+Gauss elimination is a direct method for solving systems of linear equations. It applies row operations to transform the augmented matrix into an upper-triangular form (forward elimination) and then computes unknowns by back-substitution. A systematic process that reduces a linear system to triangular form so variables can be solved step by step.
+
+### Assumptions
+- The coefficient matrix and right-hand side are numeric and well-defined.
+- Finite-size system; input is given with sufficient precision for computation.
+
+### Key characteristics
+- Two main phases: forward elimination (zeroing below pivots) and back-substitution.
+- Pivoting (partial or full) is commonly used to improve numerical stability.
+- Detects whether the system has a unique solution, infinitely many solutions, or is inconsistent.
+
+### Advantages
+- Simple and general: works for any linear system (when implemented with pivoting).
+- Provides exact elimination steps and solution classification (unique/none/infinite).
+- Reasonable performance for moderate dense systems (roughly O(n^3) time).
+
+### Limitations
+- Can accumulate round-off errors; pivoting is needed for stability.
+- Computationally expensive and memory-heavy for very large systems compared to iterative methods.
+- Not ideal for sparse systems unless specialized sparse techniques are used.
 
 #### Gauss Elimination Code
 ```cpp
@@ -317,13 +336,32 @@ Equations:
 
 Output: Inconsistent system (no solutions)
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ### Gauss Jordan Elimination Method
 
 #### Gauss Jordan Theory
-[Add your theory content here]
+Gauss–Jordan elimination is a direct method that transforms an augmented matrix to reduced row‑echelon form (RREF) using elementary row operations, so solutions (or inconsistency/dependence) are visible directly without back‑substitution. Gauss–Jordan extends Gaussian elimination by clearing both below and above each pivot to obtain RREF, producing variable values directly.
+
+### Assumptions
+- The system is given with numeric coefficients and finite size.
+- Row operations (swapping, scaling, adding multiples) are allowed; pivoting may be needed for stability.
+
+### Key characteristics
+- Produces reduced row‑echelon form (leading 1s and zeros elsewhere in pivot columns).
+- Eliminates both below and above pivots (not just forward elimination).
+- Directly shows unique solutions, free variables (infinite solutions), or contradictions (no solution).
+
+### Advantages
+- No back‑substitution required; solutions read directly from RREF.
+- Makes rank and solution-type (unique/none/infinite) easy to detect.
+- Simple to implement and useful for small to moderate dense systems and for teaching.
+
+### Limitations
+- Computational cost is O(n^3), so inefficient for very large systems.
+- Numerical instability can occur without pivoting; pivoting increases reliability.
+- Not optimal for sparse systems where specialized sparse methods are far more efficient.
 
 #### Gauss Jordan Code
 ```cpp
@@ -499,7 +537,7 @@ Equations:
 
 Output: Inconsistent system (no solutions)
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ### LU Decomposition Method
@@ -521,7 +559,7 @@ Output: Inconsistent system (no solutions)
 ```
 [Add your output format here]
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ### Matrix Inversion
@@ -543,7 +581,7 @@ Output: Inconsistent system (no solutions)
 ```
 [Add your output format here]
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ## Solution of Non-Linear Equations
@@ -567,7 +605,7 @@ Output: Inconsistent system (no solutions)
 ```
 [Add your output format here]
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ### False Position Method
@@ -589,7 +627,7 @@ Output: Inconsistent system (no solutions)
 ```
 [Add your output format here]
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ### Secant Method
@@ -611,7 +649,7 @@ Output: Inconsistent system (no solutions)
 ```
 [Add your output format here]
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ### Newton Raphson Method
@@ -633,7 +671,7 @@ Output: Inconsistent system (no solutions)
 ```
 [Add your output format here]
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ## Solution of Interpolation
@@ -657,7 +695,7 @@ Output: Inconsistent system (no solutions)
 ```
 [Add your output format here]
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ### Newton's Backward Interpolation Method
@@ -679,7 +717,7 @@ Output: Inconsistent system (no solutions)
 ```
 [Add your output format here]
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ### Divided Difference Method
@@ -701,7 +739,7 @@ Output: Inconsistent system (no solutions)
 ```
 [Add your output format here]
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ## Solution of Curve Fitting Model
@@ -709,7 +747,33 @@ Output: Inconsistent system (no solutions)
 ### Least Square Regression Method For Linear Equations
 
 #### Least Square Regression Method For Linear Equations Theory
-[Add your theory content here]
+Least squares linear regression fits a straight line $y = a + bx$ to a set of n observations ($x_i, y_i$) by choosing parameters a (intercept) and b (slope) that minimize the sum of squared residuals.
+
+### Assumptions
+- The relationship between $x$ and $y$ is approximately a straight line.
+- Each observation ($x_i, y_i$) is independent of the others.
+- Errors (differences between actual and predicted values) are small and random.
+- The variance of errors is roughly the same for all values of $x$.
+- There are no extreme outliers that strongly affect the result.
+
+### Key characteristics
+- Fits a straight line that best represents the data.
+- Minimizes the sum of squared errors between actual and predicted values.
+- Gives a unique solution for slope and intercept.
+- Easy to compute and understand.
+- Works well when the relationship between variables is linear.
+- Used for prediction and trend analysis.
+
+### Advantages
+- Simple to compute and interpret.
+- Analytic closed‑form solution; efficient for large datasets.
+- Provides a clear baseline model and is easily extended (weighted, multiple, polynomial regression).
+
+### Limitations
+- Only models linear relationships; nonlinear patterns require transformation or other models.
+- Violations of independence or zero‑mean errors invalidate standard inference.
+- Extrapolation beyond the observed x range can be highly unreliable.
+
 
 #### Least Square Regression Method For Linear Equations Code
 ```cpp
@@ -818,13 +882,38 @@ x = 7.00 => y = 23.00
 x = 8.00 => y = 26.00
 x = 9.00 => y = 29.00
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ### Least Square Regression Method For Transcendental Equations
 
 #### Least Square Regression Method For Transcendental Equations Theory
-[Add your theory content here]
+
+Fit data ($z_i, y_i$) to a model of the form $y = a + b\,g(z)$ where $g$ is a known transcendental function (for example $e^{z/4}$). Transform using $x = g(z)$ to obtain a linear form $y = a + b\,x$ and solve by ordinary least squares.
+
+### Assumptions
+- The relationship can be written approximately as $y \approx a + b\,g(z)$.
+- Observations $(z_i,y_i)$ are independent.
+- Residuals are random with roughly constant variance (homoscedastic).
+- No extreme outliers that dominate the fit.
+
+
+### Key characteristics
+- The transform $x=g(z)$ reduces the problem to linear least squares.
+- Parameters are found from closed-form normal equations.
+- Works with many choices of $g$ (exponential, logarithmic, trigonometric) as long as $g(z_i)$ is defined.
+
+### Advantages
+- Simple: uses standard linear least-squares after a one-time transform.
+- Efficient: closed-form solution is fast and stable for typical dataset sizes.
+- Predictable: straightforward predictions and residual analysis.
+
+### Limitations
+- If the true relationship does not match the chosen $g$, the fit is biased.
+- Transforming the predictor does not fix non-ideal error behavior; residual assumptions may fail.
+- Sensitive to outliers; robust methods may be needed for noisy data.
+- Extrapolation beyond observed $z$ is risky, especially for rapidly growing $g$.
+
 
 #### Least Square Regression Method For Transcendental Equations Code
 ```cpp
@@ -934,13 +1023,43 @@ x = 7.00 => y = 242.03
 x = 8.00 => y = 309.13
 x = 9.00 => y = 395.30
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ### Least Square Regression Method For Polynomial Equations
 
 #### Least Square Regression Method For Polynomial Equations Theory
-[Add your theory content here]
+Least squares polynomial regression fits a polynomial
+$(y = c_0 + c_1x + \dots + c_d x^d)$ to a set of points
+$(x_i,y_i)$ by choosing coefficients that minimize the sum of
+squared errors between observed and predicted values. The problem is
+linear in the coefficients and leads to the normal equations; more
+stable solutions use QR factorization or SVD.
+
+### Assumptions
+- The relationship between `x` and `y` can be reasonably approximated
+    by a degree-`d` polynomial.
+- Observations are independent and measurement errors are random.
+- Error variance is roughly constant across `x` (homoscedasticity).
+- No single outlier dominates the dataset.
+
+### Key characteristics
+- Model is linear in coefficients even when predicting nonlinear trend.
+- Closed-form normal equations exist; numerically stable solvers
+    (QR/SVD) are recommended for higher degrees.
+- Flexibility depends on polynomial degree: higher degree → more
+    flexibility (and complexity).
+
+### Advantages
+- Simple to understand and implement.
+- Degree controls bias–variance tradeoff (tunable complexity).
+- Efficient for moderate sizes; extendable to weighted fits.
+
+### Limitations
+- High-degree fits can overfit and oscillate (Runge phenomenon).
+- Extrapolation beyond the data range is unreliable.
+- Normal equations may be ill-conditioned; use QR/SVD for stability.
+- Sensitive to outliers unless robust techniques are applied.
 
 #### Least Square Regression Method For Polynomial Equations Code
 ```cpp
@@ -1110,7 +1229,7 @@ x = 7.0000 => y = 66.0000
 x = 8.0000 => y = 83.0000
 x = 9.0000 => y = 102.0000
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ## Solution of Differential Equations
@@ -1118,7 +1237,28 @@ x = 9.0000 => y = 102.0000
 ### Runge Kutta Method
 
 #### Runge Kutta Theory
-[Add your theory content here]
+The Runge–Kutta methods are a family of single-step numerical techniques for solving initial-value problems of ordinary differential equations of the form $y'=f(x,y)$ with $y(x_0)=y_0$. Each step advances the solution by combining several evaluations of the slope function $f$ inside the step to obtain higher accuracy than simple methods like Euler's.
+
+### Assumptions
+    - The function $f(x,y)$ is sufficiently smooth (continuous derivatives) on the interval of interest.
+    - The initial value $y(x_0)$ is known.
+    - A step size $h$ (or an adaptive strategy) is chosen to keep local errors small.
+
+### Key characteristics
+    - Single-step method: each new value uses only the current point.
+    - Higher-order accuracy achieved by combining multiple stage slopes within a step.
+    - Common variants: RK2 (midpoint/Heun) and RK4 (classical fourth-order).
+
+### Advantages
+    - Good accuracy per step without needing derivatives beyond $f$.
+    - Easy to implement and extend to adaptive step-size control.
+    - Robust for a wide range of non-stiff problems.
+
+### Limitations
+    - Higher-order methods require more function evaluations per step (higher cost).
+    - Poor choice for stiff ODEs — implicit methods are generally preferred there.
+    - Global error accumulates over long intervals unless $h$ is sufficiently small.
+
 
 #### Runge Kutta Code
 ```cpp
@@ -1184,7 +1324,7 @@ When for x = 0 we get y = 1 then
 Value of y  over the intervel [0.000000, 0.200000] is: 1.273563
 with a step size 0.100000
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ## Numerical Differentiation
@@ -1208,7 +1348,7 @@ with a step size 0.100000
 ```
 [Add your output format here]
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ### Numerical Differentiation by Backward Interpolation Method
@@ -1230,7 +1370,7 @@ with a step size 0.100000
 ```
 [Add your output format here]
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ## Solution of Numerical Integrations
@@ -1254,7 +1394,7 @@ with a step size 0.100000
 ```
 [Add your output format here]
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
 
 ### Simpson's Three-Eighths Rule
@@ -1276,74 +1416,5 @@ with a step size 0.100000
 ```
 [Add your output format here]
 ```
-
+#### [Back to Contents](#table-of-contents)
 ---
-
-### Numerical Differentiation by Backward Interpolation Method
-
-#### Theory
-[Add your theory content here]
-
-#### Code
-```
-# Add your code here
-```
-
-#### Input
-```
-[Add your input format here]
-```
-
-#### Output
-```
-[Add your output format here]
-```
-
----
-
-## Solution of Numerical Integrations
-
-### Simpson's One-Third Rule
-
-#### Theory
-[Add your theory content here]
-
-#### Code
-```
-# Add your code here
-```
-
-#### Input
-```
-[Add your input format here]
-```
-
-#### Output
-```
-[Add your output format here]
-```
-
----
-
-### Simpson's Three-Eighths Rule
-
-#### Theory
-[Add your theory content here]
-
-#### Code
-```
-# Add your code here
-```
-
-#### Input
-```
-[Add your input format here]
-```
-
-#### Output
-```
-[Add your output format here]
-```
-
-``` 
-
