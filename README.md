@@ -1,3 +1,39 @@
+
+## Project Overview
+This repository contains a curated collection of **classical numerical methods implemented in C++**, designed for clarity, correctness, and academic use. Each algorithm is accompanied by concise theoretical notes, sample inputs, and generated outputs, making the project suitable for learning, revision, and reference. The implementations focus on **fundamental numerical analysis techniques**.
+
+## Features
+- Clean and readable **C++ implementations**
+- Algorithm-wise folder structure
+- **Theory-oriented approach** for better understanding
+- Standardized input/output via text files
+
+## How to Run
+
+1. Navigate to the folder of the desired numerical method.
+2. Each folder contains:
+   - `input.txt` → for providing input data  
+   - `output.txt` → generated after execution
+3. Compile the corresponding C++ source file:
+    ```
+   g++ filename.cpp -o program
+    ```
+
+## Numerical Methods Summary
+
+| Domain | Methods | Typical Use Cases | Input  |
+|--------|--------|-----------------|---------------|
+| **Linear Algebra** | Gauss Elimination, Gauss–Jordan, LU, Inverse Matrix | Solve systems of linear equations; find inverse matrices; LU useful for multiple right-hand sides | Matrix $(A)$ and vector $(B)$; outputs solution vector or reduced form |
+| **Root Finding (Bracketed)** | Bisection, False Position | Locate roots where function changes sign; guaranteed convergence | Function expression, interval $([a, b])$ where $(f(a)f(b)<0)$ |
+| **Root Finding (Open / Iterative)** | Secant, Newton–Raphson | Rapid convergence; sensitive to initial guesses | Function and derivative (Newton); initial guess(es) for iterative method |
+| **Interpolation** | Newton Forward, Newton Backward, Divided Difference | Predict values between known points; forward/backward for start/end points, divided difference for uneven spacing | Tabulated data $(x_i, y_i)$ step size relevant for forward/backward |
+| **Differentiation** | Forward Difference, Backward Difference | Estimate derivatives when analytic form is unknown | Tabulated $y(x)$ values; requires uniform spacing \(h\) |
+| **Integration** | Simpson’s $1/3$, Simpson’s $3/8$ | Approximate definite integrals; choose method based on number of intervals | Function $f(x)$, integration limits $([a, b])$, number of intervals $(n)$ |
+| **ODE Solvers** | Runge–Kutta $(RK4)$ | Solve initial value problems; Euler for simplicity, RK4 for higher accuracy | Initial condition $(x_0, y_0)$, step size $(h)$, target $(x_n)$ |
+| **Curve Fitting / Regression** | Least Squares (Linear, Transcendental, Polynomial) | Fit a model to observed data; transform data if nonlinear | Data points $(x_i, y_i)$ compute coefficients minimizing error |
+
+
+
 # Table of Contents
 
 - [Solution of Linear Equations](#solution-of-linear-equations)
