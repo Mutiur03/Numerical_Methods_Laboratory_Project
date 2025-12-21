@@ -4,6 +4,3 @@ Values of x : 3 5 7 9
 Values of y: 180 150 120 90
 Determined Value : 4
 Answer: 165
-
-
-
