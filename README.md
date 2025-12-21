@@ -32,7 +32,8 @@ This repository contains a curated collection of **classical numerical methods i
 | **ODE Solvers** | Runge–Kutta $(RK4)$ | Solve initial value problems; Euler for simplicity, RK4 for higher accuracy | Initial condition $(x_0, y_0)$, step size $(h)$, target $(x_n)$ |
 | **Curve Fitting / Regression** | Least Squares (Linear, Transcendental, Polynomial) | Fit a model to observed data; transform data if nonlinear | Data points $(x_i, y_i)$ compute coefficients minimizing error |
 
-
+<br/>
+<br/>
 
 # Table of Contents
 
