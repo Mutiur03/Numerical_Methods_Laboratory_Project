@@ -2346,24 +2346,24 @@ x = 9.0000 => y = 102.0000
 The Runge–Kutta methods are a family of single-step numerical techniques for solving initial-value problems of ordinary differential equations of the form $y'=f(x,y)$ with $y(x_0)=y_0$. Each step advances the solution by combining several evaluations of the slope function $f$ inside the step to obtain higher accuracy than simple methods like Euler's.
 
 ### Assumptions
-    - The function $f(x,y)$ is sufficiently smooth (continuous derivatives) on the interval of interest.
-    - The initial value $y(x_0)$ is known.
-    - A step size $h$ (or an adaptive strategy) is chosen to keep local errors small.
+- The function $f(x,y)$ is sufficiently smooth (continuous derivatives) on the interval of interest.
+- The initial value $y(x_0)$ is known.
+- A step size $h$ (or an adaptive strategy) is chosen to keep local errors small.
 
 ### Key characteristics
-    - Single-step method: each new value uses only the current point.
-    - Higher-order accuracy achieved by combining multiple stage slopes within a step.
-    - Common variants: RK2 (midpoint/Heun) and RK4 (classical fourth-order).
+- Single-step method: each new value uses only the current point.
+- Higher-order accuracy achieved by combining multiple stage slopes within a step.
+- Common variants: RK2 (midpoint/Heun) and RK4 (classical fourth-order).
 
 ### Advantages
-    - Good accuracy per step without needing derivatives beyond $f$.
-    - Easy to implement and extend to adaptive step-size control.
-    - Robust for a wide range of non-stiff problems.
+- Good accuracy per step without needing derivatives beyond $f$.
+- Easy to implement and extend to adaptive step-size control.
+- Robust for a wide range of non-stiff problems.
 
 ### Limitations
-    - Higher-order methods require more function evaluations per step (higher cost).
-    - Poor choice for stiff ODEs — implicit methods are generally preferred there.
-    - Global error accumulates over long intervals unless $h$ is sufficiently small.
+- Higher-order methods require more function evaluations per step (higher cost).
+- Poor choice for stiff ODEs — implicit methods are generally preferred there.
+- Global error accumulates over long intervals unless $h$ is sufficiently small.
 
 
 #### Runge Kutta Code
