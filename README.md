@@ -151,31 +151,31 @@ This repository contains a curated collection of **classical numerical methods i
 
 ## Solution of Linear Equations
 
-### Gauss Elimination Method
+## Gauss Elimination Method
 
-#### Gauss Elimination Theory
+### Gauss Elimination Theory
 Gauss elimination is a direct method for solving systems of linear equations. It applies row operations to transform the augmented matrix into an upper-triangular form (forward elimination) and then computes unknowns by back-substitution. A systematic process that reduces a linear system to triangular form so variables can be solved step by step.
 
-### Assumptions
+#### Assumptions
 - The coefficient matrix and right-hand side are numeric and well-defined.
 - Finite-size system; input is given with sufficient precision for computation.
 
-### Key characteristics
+#### Key characteristics
 - Two main phases: forward elimination (zeroing below pivots) and back-substitution.
 - Pivoting (partial or full) is commonly used to improve numerical stability.
 - Detects whether the system has a unique solution, infinitely many solutions, or is inconsistent.
 
-### Advantages
+#### Advantages
 - Simple and general: works for any linear system (when implemented with pivoting).
 - Provides exact elimination steps and solution classification (unique/none/infinite).
 - Reasonable performance for moderate dense systems (roughly O(n^3) time).
 
-### Limitations
+#### Limitations
 - Can accumulate round-off errors; pivoting is needed for stability.
 - Computationally expensive and memory-heavy for very large systems compared to iterative methods.
 - Not ideal for sparse systems unless specialized sparse techniques are used.
 
-#### Gauss Elimination Code
+### Gauss Elimination Code
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -327,7 +327,7 @@ int main()
 
 ```
 
-#### Gauss Elimination Input
+### Gauss Elimination Input
 ```
 3
 2 1 -1 8
@@ -343,7 +343,7 @@ int main()
 3 -6 3 2
 ```
 
-#### Gauss Elimination Output
+### Gauss Elimination Output
 ```
 Input: n = 3
 Equations:
@@ -376,31 +376,31 @@ Output: Inconsistent system (no solutions)
 #### [Back to Contents](#table-of-contents)
 ---
 
-### Gauss Jordan Elimination Method
+## Gauss Jordan Elimination Method
 
-#### Gauss Jordan Theory
+### Gauss Jordan Theory
 Gauss–Jordan elimination is a direct method that transforms an augmented matrix to reduced row‑echelon form (RREF) using elementary row operations, so solutions (or inconsistency/dependence) are visible directly without back‑substitution. Gauss–Jordan extends Gaussian elimination by clearing both below and above each pivot to obtain RREF, producing variable values directly.
 
-### Assumptions
+#### Assumptions
 - The system is given with numeric coefficients and finite size.
 - Row operations (swapping, scaling, adding multiples) are allowed; pivoting may be needed for stability.
 
-### Key characteristics
+#### Key characteristics
 - Produces reduced row‑echelon form (leading 1s and zeros elsewhere in pivot columns).
 - Eliminates both below and above pivots (not just forward elimination).
 - Directly shows unique solutions, free variables (infinite solutions), or contradictions (no solution).
 
-### Advantages
+#### Advantages
 - No back‑substitution required; solutions read directly from RREF.
 - Makes rank and solution-type (unique/none/infinite) easy to detect.
 - Simple to implement and useful for small to moderate dense systems and for teaching.
 
-### Limitations
+#### Limitations
 - Computational cost is O(n^3), so inefficient for very large systems.
 - Numerical instability can occur without pivoting; pivoting increases reliability.
 - Not optimal for sparse systems where specialized sparse methods are far more efficient.
 
-#### Gauss Jordan Code
+### Gauss Jordan Code
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -528,7 +528,7 @@ int main()
 
 ```
 
-#### Gauss Jordan Input
+### Gauss Jordan Input
 ```
 3
 2 1 -1 8
@@ -544,7 +544,7 @@ int main()
 3 -6 3 2
 ```
 
-#### Gauss Jordan Output
+### Gauss Jordan Output
 ```
 Input: n = 3
 Equations:
@@ -577,12 +577,9 @@ Output: Inconsistent system (no solutions)
 #### [Back to Contents](#table-of-contents)
 ---
 
-### LU Decomposition Method
+## LU Decomposition Method
 
-#### LU Decomposition Theory
-# LU Decomposition
-
-### Introduction
+### LU Decomposition Theory
 LU Decomposition is a numerical technique used to **solve systems of linear equations** \(Ax = b\). It factors a square matrix \(A\) into the product of a **lower triangular matrix** \(L\) and an **upper triangular matrix** \(U\), such that:
 
 \[
@@ -590,12 +587,12 @@ A = L .U]
 
 This factorization simplifies solving linear systems and computing determinants or inverses.
 
-### Assumptions
+#### Assumptions
 - Matrix \(A\) is **square** (n × n).  
 - \(A\) is **non-singular** (i.e., has a non-zero determinant).  
 - Partial pivoting may be required if zero or small pivot elements occur.  
 
-### Key Characteristics
+#### Key Characteristics
 - Decomposes \(A\) into **L (lower triangular)** and **U (upper triangular)** matrices.  
 - Once decomposed, solving \(Ax = b\) reduces to:  
   1. Solve \(Ly = b\) using forward substitution.  
@@ -603,18 +600,18 @@ This factorization simplifies solving linear systems and computing determinants 
 - Can also be used to compute the **determinant**: \(\det(A) = \prod_{i} U_{ii}\).  
 - More efficient than Gaussian elimination when solving multiple systems with the same \(A\).  
 
-### Advantages
+#### Advantages
 - Reduces computational effort for multiple right-hand sides.  
 - Simplifies matrix inversion and determinant calculation.  
 - Numerically stable if **partial pivoting** is applied.  
 - Widely used in scientific and engineering computations.
 
-### Limitations
+#### Limitations
 - Requires **square matrices**; not directly applicable to non-square systems.  
 - Can fail or produce large e
 
 
-#### LU Decomposition Code
+### LU Decomposition Code
 ```cpp
 #include<bits/stdc++.h>
 using namespace std;
@@ -719,7 +716,7 @@ int main()
 
 ```
 
-#### LU Decomposition Input
+### LU Decomposition Input
 ```
 3
 2 1 -1 8
@@ -728,7 +725,7 @@ int main()
 
 ```
 
-#### LU Decomposition Output
+### LU Decomposition Output
 ```
 Unique
 2 3 -1 
@@ -736,12 +733,9 @@ Unique
 #### [Back to Contents](#table-of-contents)
 ---
 
-### Matrix Inversion
+## Matrix Inversion
 
-#### Matrix Inversion Theory
-# Matrix Inversion
-
-### Introduction
+### Matrix Inversion Theory
 Matrix Inversion is a numerical technique used to find the **inverse** of a square matrix \(A\), denoted as \(A^{-1}\), such that:
 
 \[
@@ -750,12 +744,12 @@ A . A^{-1} = I
 
 where \(I\) is the identity matrix. The inverse is useful for solving linear systems, computing determinants, and various applications in engineering and scientific computations.
 
-### Assumptions
+#### Assumptions
 - The matrix \(A\) is **square** (n × n).  
 - \(A\) is **non-singular** (i.e., \(det(A) not equal to 0\)).  
 - The elements of \(A\) are numeric and well-defined.  
 
-### Key Characteristics
+#### Key Characteristics
 - Can be computed using **adjoint and determinant** or **Gauss-Jordan elimination**.  
 - Involves calculation of **cofactor matrix**, **adjugate matrix**, and division by the determinant:
 
@@ -764,19 +758,19 @@ where \(I\) is the identity matrix. The inverse is useful for solving linear sys
 - Useful in solving \(Ax = b\) as \(x = A^{-1} b\).  
 - Computational complexity increases rapidly with matrix size (O(n³) for standard methods).  
 
-### Advantages
+#### Advantages
 - Provides an explicit formula for the inverse, useful for analytical solutions.  
 - Can be used repeatedly to solve multiple systems with the same matrix.  
 - Fundamental in linear algebra and various engineering applications.  
 
-### Limitations
+#### Limitations
 - Only applicable to **square, non-singular matrices**.  
 - Computationally expensive for large matrices.  
 - Numerically unstable if the matrix is **ill-conditioned**.  
 - Not suitable for singular or nearly singular matrices.
 
 
-#### Matrix Inversion Code
+### Matrix Inversion Code
 ```cpp
 #include<bits/stdc++.h>
 using namespace std;
@@ -887,7 +881,7 @@ int main()
 
 ```
 
-#### Matrix Inversion Input
+### Matrix Inversion Input
 ```
 3
 1 2 3 0
@@ -896,7 +890,7 @@ int main()
 
 ```
 
-#### Matrix Inversion Output
+### Matrix Inversion Output
 ```
 2.66667 -2 -0.555556 
 -2.22222 1.66667 0.444444 
@@ -908,37 +902,34 @@ int main()
 
 ## Solution of Non-Linear Equations
 
-### Bisection Method
+## Bisection Method
 
-#### Bisection Theory
-# Bisection Method
-
-### Introduction
+### Bisection Theory
 The Bisection Method is a numerical technique for finding the roots of a nonlinear equation \(f(x) = 0\). It is based on the **Intermediate Value Theorem**, which states that if a continuous function changes sign over an interval, there exists at least one root within that interval.
 
-### Assumptions
+#### Assumptions
 - The function \(f(x)\) is continuous on the interval \([a, b]\).  
 - The interval can be repeatedly halved to approximate the root.  
 
-### Key Characteristics
+#### Key Characteristics
 - The root is approximated by repeatedly dividing the interval into halves.  
 - Guaranteed to converge to a root if assumptions are satisfied.  
 - Convergence is **linear** and slower compared to methods like Newton-Raphson or Secant.  
 - Simple and robust method for finding single roots.  
 
-### Advantages
+#### Advantages
 - Guaranteed to converge if the function is continuous and the initial interval contains a root.  
 - Very simple to understand and implement.  
 - Works for functions where derivatives are difficult or impossible to compute.  
 
-### Limitations
+#### Limitations
 - Convergence is **slow** (linear rate).  
 - Requires the function to be continuous and sign-changing over the interval.  
 - Only finds **one root at a time**; multiple roots require separate intervals.  
 - Not suitable for functions with very flat slopes near the root, as many iterations may be needed.
 
 
-#### Bisection Code
+### Bisection Code
 ```cpp
 #include<bits/stdc++.h>
 using namespace std;
@@ -990,50 +981,46 @@ int main()
 
 ```
 
-#### Bisection Input
+### Bisection Input
 ```
 0 2 0.0001
 
 ```
 
-#### Bisection Output
+### Bisection Output
 ```
 0.607117 
 ```
 #### [Back to Contents](#table-of-contents)
 ---
 
-### False Position Method
-
-#### False Position Theory
-# False Position Method
-
-### Introduction
+## False Position Method
+### False Position Theory
 The False Position Method, also called **Regula Falsi**, is a numerical technique for finding the roots of a nonlinear equation \(f(x) = 0\). It is based on the **Intermediate Value Theorem** and uses **linear interpolation** to approximate the root within a bracketing interval.
 
-### Assumptions
+#### Assumptions
 - The function \(f(x)\) is **continuous** on the interval \([a, b]\).   
 - The root lies somewhere within the interval \([a, b]\).  
 
-### Key Characteristics
+#### Key Characteristics
 - Uses a **straight line connecting the endpoints** of the interval to approximate the root.  
 - Iteratively updates the interval by replacing the endpoint that has the same sign as \(f(c)\).  
 - Convergence is generally faster than the Bisection Method but slower than Newton-Raphson for well-behaved functions.  
 - Guarantees that the root remains **bracketed** in each iteration.  
 
-### Advantages
+#### Advantages
 - Faster convergence than the Bisection Method in most cases.  
 - Simple to implement and only requires function evaluations.  
 - Maintains the bracketing property, so the root is always contained within the interval.  
 
-### Limitations
+#### Limitations
 - Convergence is **not guaranteed to be fast** if one endpoint remains nearly fixed for many iterations.  
 - Requires the function to be continuous and sign-changing over the interval.  
 - May fail or converge slowly for functions with very flat slopes near one endpoint.  
 - Only finds **one root at a time**; multiple roots require separate intervals.
 
 
-#### False Position Code
+### False Position Code
 ```cpp
 #include<bits/stdc++.h>
 using namespace std;
@@ -1095,45 +1082,43 @@ int main()
 
 ```
 
-#### False Position Input
+### False Position Input
 ```
 0 2
 
 ```
 
-#### False Position Output
+### False Position Output
 ```
 0.6071
 ```
 #### [Back to Contents](#table-of-contents)
 ---
 
-### Secant Method
-
-#### Secant Theory
-# Secant Method
+## Secant Method
+### Secant Theory
 The Secant Method is a numerical technique for finding the roots of a nonlinear equation \(f(x) = 0\). It is an iterative method that approximates the derivative using two successive points, rather than requiring the exact derivative as in Newton-Raphson method.
 
-### Assumptions
+#### Assumptions
 - Two initial approximations \(x_0\) and \(x_1\) are given near the root.  
 - The function \(f(x)\) is continuous in the interval containing the root.  
 - The denominator \(f(x_1) - f(x_0)\) is non-zero during iterations.
 
-### Key Characteristics
+#### Key Characteristics
 - Uses **linear interpolation** to approximate the root.  
 - Faster than the Bisection Method in many cases.  
 - Converges to the root if the function behaves well and initial guesses are close.  
 
-### Advantages
+#### Advantages
 - Does **not require the derivative** of the function.  
 - Often converges faster than the Bisection or False Position method.  
 - Simple to implement using only function evaluations.  
 
-### Limitations
+#### Limitations
 - Convergence is **not guaranteed**; it may fail if initial guesses are poor.  
 - Not suitable for functions with multiple closely spaced roots.
 
-#### Secant Code
+### Secant Code
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -1173,13 +1158,13 @@ int main()
 
 ```
 
-#### Secant Input
+### Secant Input
 ```
 0 1
 
 ```
 
-#### Secant Output
+### Secant Output
 ```
 Root = 0.607102
 
@@ -1187,38 +1172,35 @@ Root = 0.607102
 #### [Back to Contents](#table-of-contents)
 ---
 
-### Newton Raphson Method
+## Newton Raphson Method
 
-#### Newton Raphson Theory
-# Newton-Raphson Method
-
-### Introduction
+### Newton Raphson Theory
 The Newton-Raphson Method is a numerical technique for finding the roots of a nonlinear equation \(f(x) = 0\). It is an **iterative method** that uses the derivative of the function to approximate the root with a tangent line at each iteration.
 
-### Assumptions
+#### Assumptions
 - The function \(f(x)\) is **continuous** and differentiable in the interval containing the root.  
 - An initial approximation \(x_0\) is chosen close to the actual root.  
 - The derivative \(f'(x)\) is **non-zero** near the root.
 
-### Key Characteristics 
+#### Key Characteristics 
 
 - Quadratic convergence near the root if the initial guess is close.  
 - Very fast convergence compared to bracketing methods like Bisection or False Position.  
 - May diverge if the derivative is zero or the initial guess is far from the root.
 
-### Advantages
+#### Advantages
 - **Fast convergence** (quadratic) when conditions are favorable.  
 - Only requires one initial guess.  
 - Widely used in scientific and engineering computations for root-finding.  
 
-### Limitations
+#### Limitations
 - Requires computation of the derivative \(f'(x)\).  
 - Convergence is **not guaranteed** if the initial guess is poor.  
 - May fail or diverge for functions with flat slopes or multiple roots near the initial guess.  
 - Not suitable for discontinuous or non-differentiable functions.
 
 
-#### Newton Raphson Code
+### Newton Raphson Code
 ```cpp
 #include <bits/stdc++.h>
 
@@ -1360,13 +1342,13 @@ int main()
 }
 
 ```
-#### Newton Raphson Input
+### Newton Raphson Input
 ```
 3
 1 -6 11 -6
 ```
 
-#### Newton Raphson Output
+### Newton Raphson Output
 ```
 The function is : x^3 -6x^2 + 11x-6
 
@@ -1417,19 +1399,19 @@ Search interval for root 3 = [ 2.85, 3.3 ]
 
 ## Solution of Interpolation
 
-### Newton's Forward Interpolation Method
+## Newton's Forward Interpolation Method
 
-#### Newton's Forward Interpolation Theory
+### Newton's Forward Interpolation Theory
 Newton’s Forward Interpolation formula is used when the required value of the function lies **near the beginning of the data table**.  It is applicable only when the independent variable values are **equally spaced**.
 
 
-### Assumptions
+#### Assumptions
 - The values of the independent variable are equally spaced  
 - The interpolation point is close to the **first observation**  
 - Forward differences are used for calculation
 
 
-### Notations
+#### Notations
 Let the tabulated data be:
 
 | x | x₀ | x₁ | x₂ | ... |
@@ -1442,22 +1424,22 @@ Normalized Variable: u = (x - x₀)/h
 
 
 
-### Key Characteristics
+#### Key Characteristics
 - It uses **Forward Difference Table**
 - It is Suitable for interpolation near the **start of the table**
 - Polynomial is constructed incrementally
 
 
-### Advantages
+#### Advantages
 - Simple and systematic computation
 - Efficient for **equally spaced data**
 
 
-### Limitations
+#### Limitations
 - Accuracy decreases away from the beginning
 - Not applicable for **unequally spaced data**
 
-#### Newton's Forward Interpolation Code
+### Newton's Forward Interpolation Code
 ```cpp
 #include<bits/stdc++.h>
 using namespace std;
@@ -1545,7 +1527,7 @@ int main()
 }
 ```
 
-#### Newton's Forward Interpolation Input
+### Newton's Forward Interpolation Input
 ```
 4
 3 5 7 9
@@ -1553,7 +1535,7 @@ int main()
 4
 ```
 
-#### Newton's Forward Interpolation Output
+### Newton's Forward Interpolation Output
 ```
 For this input:
 n = 4
@@ -1565,40 +1547,39 @@ Answer: 165
 #### [Back to Contents](#table-of-contents)
 ---
 
-### Newton's Backward Interpolation Method
+## Newton's Backward Interpolation Method
 
-#### Newton's Backward Interpolation Theory
+### Newton's Backward Interpolation Theory
 Newton’s Backward Interpolation formula is used when the required value lies **near the end of the data table**.   It also assumes **equal spacing** but uses backward differences.
 
 
-### Assumptions
+#### Assumptions
 - The independent variable values are equally spaced  
 - The interpolation point is near the **last observation**  
 - Backward differences are used for calculation
 
 
-### Notations
-Step size: h = xₙ - xₙ₋₁
+#### Notations
+- Step size: h = xₙ - xₙ₋₁
+- Normalized Variable: u = (x - xₙ)/h
 
-Normalized Variable: u = (x - xₙ)/h
 
-
-### Key Characteristics
+#### Key Characteristics
 - Uses **Backward difference Table**
 - More accurate near the **end of the table**
 - Similar structure to forward interpolation
 
 
-### Advantages
+#### Advantages
 - Efficient for interpolation **near the last value**
 - Simple for **equally spaced data**
 
 
-### Limitations
+#### Limitations
 - **Less accurate** near the beginning
 - This method is not suitable for unequal spacing
 
-#### Newton's Backward Interpolation Code
+### Newton's Backward Interpolation Code
 ```cpp
 #include<bits/stdc++.h>
 using namespace std;
@@ -1687,7 +1668,7 @@ int main()
 }
 ```
 
-#### Newton's Backward Interpolation Input
+### Newton's Backward Interpolation Input
 ```
 4
 3 5 7 9
@@ -1695,7 +1676,7 @@ int main()
 8
 ```
 
-#### Newton's Backward Interpolation Output
+### Newton's Backward Interpolation Output
 ```
 For this input:
 n = 4
@@ -1707,30 +1688,30 @@ Answer: 105
 #### [Back to Contents](#table-of-contents)
 ---
 
-### Divided Difference Method
+## Divided Difference Method
 
-#### Divided Difference Theory
+### Divided Difference Theory
 Newton’s Divided Difference Interpolation method is used when the data points are **unequally spaced**. It is a more **general** interpolation technique compared to forward and backward methods.
 
 
-### Key Characteristics
+#### Key Characteristics
 - Works for **unequally spaced data**
 - Polynomial is built incrementally
 - Easy to add new data points
 
 
-### Advantages
+#### Advantages
 - **No restriction on spacing**
 - Highly flexible
 - **Efficient** for updating datasets
 
 
-### Limitations
+#### Limitations
 - Slightly more computational effort
 - More **complex** than finite difference methods
 
 
-## Comparison of Newton’s Interpolation Methods
+#### Comparison of Newton’s Interpolation Methods
 
 | Feature | Forward | Backward | Divided Difference |
 |---------------|--------|---------|------------------|
@@ -1740,7 +1721,7 @@ Newton’s Divided Difference Interpolation method is used when the data points 
 | Flexibility | Low | Low | High |
 
 
-#### Divided Difference Code
+### Divided Difference Code
 ```cpp
 #include<bits/stdc++.h>
 using namespace std;
@@ -1828,7 +1809,7 @@ int main()
 }
 ```
 
-#### Divided Difference Input
+### Divided Difference Input
 ```
 4
 1 6 7 10
@@ -1836,7 +1817,7 @@ int main()
 8
 ```
 
-#### Divided Difference Output
+### Divided Difference Output
 ```
 For this input:
 n = 4
@@ -1850,19 +1831,19 @@ Answer: 240
 
 ## Solution of Curve Fitting Model
 
-### Least Square Regression Method For Linear Equations
+## Least Square Regression Method For Linear Equations
 
-#### Least Square Regression Method For Linear Equations Theory
+### Least Square Regression Method For Linear Equations Theory
 Least squares linear regression fits a straight line $y = a + bx$ to a set of n observations ($x_i, y_i$) by choosing parameters a (intercept) and b (slope) that minimize the sum of squared residuals.
 
-### Assumptions
+#### Assumptions
 - The relationship between $x$ and $y$ is approximately a straight line.
 - Each observation ($x_i, y_i$) is independent of the others.
 - Errors (differences between actual and predicted values) are small and random.
 - The variance of errors is roughly the same for all values of $x$.
 - There are no extreme outliers that strongly affect the result.
 
-### Key characteristics
+#### Key characteristics
 - Fits a straight line that best represents the data.
 - Minimizes the sum of squared errors between actual and predicted values.
 - Gives a unique solution for slope and intercept.
@@ -1870,18 +1851,18 @@ Least squares linear regression fits a straight line $y = a + bx$ to a set of n 
 - Works well when the relationship between variables is linear.
 - Used for prediction and trend analysis.
 
-### Advantages
+#### Advantages
 - Simple to compute and interpret.
 - Analytic closed‑form solution; efficient for large datasets.
 - Provides a clear baseline model and is easily extended (weighted, multiple, polynomial regression).
 
-### Limitations
+#### Limitations
 - Only models linear relationships; nonlinear patterns require transformation or other models.
 - Violations of independence or zero‑mean errors invalidate standard inference.
 - Extrapolation beyond the observed x range can be highly unreliable.
 
 
-#### Least Square Regression Method For Linear Equations Code
+### Least Square Regression Method For Linear Equations Code
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -1964,7 +1945,7 @@ int main()
 }
 ```
 
-#### Least Square Regression Method For Linear Equations Input
+### Least Square Regression Method For Linear Equations Input
 ```
 5
 1 2 3 4 5
@@ -1975,7 +1956,7 @@ int main()
 9
 ```
 
-#### Least Square Regression Method For Linear Equations Output
+### Least Square Regression Method For Linear Equations Output
 ```
 For this input:
 n = 5
@@ -1991,37 +1972,37 @@ x = 9.00 => y = 29.00
 #### [Back to Contents](#table-of-contents)
 ---
 
-### Least Square Regression Method For Transcendental Equations
+## Least Square Regression Method For Transcendental Equations
 
-#### Least Square Regression Method For Transcendental Equations Theory
+### Least Square Regression Method For Transcendental Equations Theory
 
 Fit data ($z_i, y_i$) to a model of the form $y = a + b\,g(z)$ where $g$ is a known transcendental function (for example $e^{z/4}$). Transform using $x = g(z)$ to obtain a linear form $y = a + b\,x$ and solve by ordinary least squares.
 
-### Assumptions
+#### Assumptions
 - The relationship can be written approximately as $y \approx a + b\,g(z)$.
 - Observations $(z_i,y_i)$ are independent.
 - Residuals are random with roughly constant variance (homoscedastic).
 - No extreme outliers that dominate the fit.
 
 
-### Key characteristics
+#### Key characteristics
 - The transform $x=g(z)$ reduces the problem to linear least squares.
 - Parameters are found from closed-form normal equations.
 - Works with many choices of $g$ (exponential, logarithmic, trigonometric) as long as $g(z_i)$ is defined.
 
-### Advantages
+#### Advantages
 - Simple: uses standard linear least-squares after a one-time transform.
 - Efficient: closed-form solution is fast and stable for typical dataset sizes.
 - Predictable: straightforward predictions and residual analysis.
 
-### Limitations
+#### Limitations
 - If the true relationship does not match the chosen $g$, the fit is biased.
 - Transforming the predictor does not fix non-ideal error behavior; residual assumptions may fail.
 - Sensitive to outliers; robust methods may be needed for noisy data.
 - Extrapolation beyond observed $z$ is risky, especially for rapidly growing $g$.
 
 
-#### Least Square Regression Method For Transcendental Equations Code
+### Least Square Regression Method For Transcendental Equations Code
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -2105,7 +2086,7 @@ int main()
 }
 ```
 
-#### Least Square Regression Method For Transcendental Equations Input
+### Least Square Regression Method For Transcendental Equations Input
 ```
 5
 1 2 3 4 5
@@ -2116,7 +2097,7 @@ int main()
 9
 ```
 
-#### Least Square Regression Method For Transcendental Equations Output
+### Least Square Regression Method For Transcendental Equations Output
 ```
 For this input:
 n = 5
@@ -2132,9 +2113,9 @@ x = 9.00 => y = 395.30
 #### [Back to Contents](#table-of-contents)
 ---
 
-### Least Square Regression Method For Polynomial Equations
+## Least Square Regression Method For Polynomial Equations
 
-#### Least Square Regression Method For Polynomial Equations Theory
+### Least Square Regression Method For Polynomial Equations Theory
 Least squares polynomial regression fits a polynomial
 $(y = c_0 + c_1x + \dots + c_d x^d)$ to a set of points
 $(x_i,y_i)$ by choosing coefficients that minimize the sum of
@@ -2142,32 +2123,32 @@ squared errors between observed and predicted values. The problem is
 linear in the coefficients and leads to the normal equations; more
 stable solutions use QR factorization or SVD.
 
-### Assumptions
+#### Assumptions
 - The relationship between `x` and `y` can be reasonably approximated
     by a degree-`d` polynomial.
 - Observations are independent and measurement errors are random.
 - Error variance is roughly constant across `x` (homoscedasticity).
 - No single outlier dominates the dataset.
 
-### Key characteristics
+#### Key characteristics
 - Model is linear in coefficients even when predicting nonlinear trend.
 - Closed-form normal equations exist; numerically stable solvers
     (QR/SVD) are recommended for higher degrees.
 - Flexibility depends on polynomial degree: higher degree → more
     flexibility (and complexity).
 
-### Advantages
+#### Advantages
 - Simple to understand and implement.
 - Degree controls bias–variance tradeoff (tunable complexity).
 - Efficient for moderate sizes; extendable to weighted fits.
 
-### Limitations
+#### Limitations
 - High-degree fits can overfit and oscillate (Runge phenomenon).
 - Extrapolation beyond the data range is unreliable.
 - Normal equations may be ill-conditioned; use QR/SVD for stability.
 - Sensitive to outliers unless robust techniques are applied.
 
-#### Least Square Regression Method For Polynomial Equations Code
+### Least Square Regression Method For Polynomial Equations Code
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -2311,7 +2292,7 @@ int main()
 }
 ```
 
-#### Least Square Regression Method For Polynomial Equations Input
+### Least Square Regression Method For Polynomial Equations Input
 ```
 2 5
 1 2 3 4 5
@@ -2322,7 +2303,7 @@ int main()
 9
 ```
 
-#### Least Square Regression Method For Polynomial Equations Output
+### Least Square Regression Method For Polynomial Equations Output
 ```
 For this input:
 d = 2 n = 5
@@ -2340,33 +2321,33 @@ x = 9.0000 => y = 102.0000
 
 ## Solution of Differential Equations
 
-### Runge Kutta Method
+## Runge Kutta Method
 
-#### Runge Kutta Theory
+### Runge Kutta Theory
 The Runge–Kutta methods are a family of single-step numerical techniques for solving initial-value problems of ordinary differential equations of the form $y'=f(x,y)$ with $y(x_0)=y_0$. Each step advances the solution by combining several evaluations of the slope function $f$ inside the step to obtain higher accuracy than simple methods like Euler's.
 
-### Assumptions
+#### Assumptions
 - The function $f(x,y)$ is sufficiently smooth (continuous derivatives) on the interval of interest.
 - The initial value $y(x_0)$ is known.
 - A step size $h$ (or an adaptive strategy) is chosen to keep local errors small.
 
-### Key characteristics
+#### Key characteristics
 - Single-step method: each new value uses only the current point.
 - Higher-order accuracy achieved by combining multiple stage slopes within a step.
 - Common variants: RK2 (midpoint/Heun) and RK4 (classical fourth-order).
 
-### Advantages
+#### Advantages
 - Good accuracy per step without needing derivatives beyond $f$.
 - Easy to implement and extend to adaptive step-size control.
 - Robust for a wide range of non-stiff problems.
 
-### Limitations
+#### Limitations
 - Higher-order methods require more function evaluations per step (higher cost).
 - Poor choice for stiff ODEs — implicit methods are generally preferred there.
 - Global error accumulates over long intervals unless $h$ is sufficiently small.
 
 
-#### Runge Kutta Code
+### Runge Kutta Code
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -2417,14 +2398,14 @@ int main()
 }
 ```
 
-#### Runge Kutta Input
+### Runge Kutta Input
 ```
 0 1
 0.1
 0.2
 ```
 
-#### Runge Kutta Output
+### Runge Kutta Output
 ```
 When for x = 0 we get y = 1 then 
 Value of y  over the intervel [0.000000, 0.200000] is: 1.273563
@@ -2435,28 +2416,28 @@ with a step size 0.100000
 
 ## Numerical Differentiation
 
-### Numerical Differentiation by Forward Interpolation Method
+## Numerical Differentiation by Forward Interpolation Method
 
-#### Numerical Differentiation by Forward Interpolation Theory
+### Numerical Differentiation by Forward Interpolation Theory
 Newton’s Forward Interpolation is used to estimate the value of a function near the beginning of a set of tabulated values. By differentiating the Newton-Gregory forward difference polynomial, we can derive formulas for the first, second, and higher-order derivatives at any point $x$ near $x_0$.
 
 
-### Key Characteristics:
+#### Key Characteristics:
 - **Spacing:** Requires the independent variable $x$ to be equally spaced (constant h).
 - **Reference Point:** Based on the first term $x_0$ and forward differences $\Delta y_0, \Delta^2 y_0, \dots$
 - **The Parameter $p$:** Uses the relation $x = x_0 + ph$, where $p = \frac{x - x_0}{h}$.
 
 
-### Advantages:
+#### Advantages:
 - **Efficiency at Start:** Highly accurate for finding derivatives near the start of a data table.
 - **Simplicity:** The forward difference table is straightforward to construct.
 
 
-### Limitations: 
+#### Limitations: 
 - **End-of-Table Issues:** Becomes highly inaccurate if used to calculate derivatives for values toward the end of the data set.
 - **Truncation Error:** Accuracy depends on the number of terms used; ignoring higher-order differences leads to errors.
 
-#### Numerical Differentiation by Forward Interpolation Code
+### Numerical Differentiation by Forward Interpolation Code
 ```cpp
 #include<bits/stdc++.h>
 using namespace std;
@@ -2545,12 +2526,12 @@ int main()
 
 ```
 
-#### Numerical Differentiation by Forward Interpolation Input
+### Numerical Differentiation by Forward Interpolation Input
 ```
 3 1 6 1
 ```
 
-#### Numerical Differentiation by Forward Interpolation Output
+### Numerical Differentiation by Forward Interpolation Output
 ```
 Upper limit: 3
 Lower limit: 1
@@ -2572,28 +2553,28 @@ First derivative f'(p): -0.503732
 #### [Back to Contents](#table-of-contents)
 ---
 
-### Numerical Differentiation by Backward Interpolation Method
+## Numerical Differentiation by Backward Interpolation Method
 
-#### Numerical Differentiation by Backward Interpolation Theory
+### Numerical Differentiation by Backward Interpolation Theory
 Newton’s Backward Interpolation is the counterpart used for estimating derivatives near the end of a tabulated data set. It utilizes backward differences ($\nabla$) to approximate the function's slope or curvature.
 
 
-### Key Characteristics
+#### Key Characteristics
 - **Reference Point:** Based on the last term $x_n$ and backward differences $\nabla y_n, \nabla^2 y_n, \dots$
 - **The Parameter $p$:** Uses the relation $x = x_n + ph$, where $p = \frac{x - x_n}{h}$.
 
 
-### Advantages 
+#### Advantages 
 - **End-of-Table Accuracy:** Specifically designed to handle data points at the conclusion of a sequence where forward differences cannot be calculated.
 - **Consistency:** Follows the same logic as the forward method, making it easy for students and engineers to learn.
 
 
-### Limitations
+#### Limitations
 - **Start-of-Table Issues:** Inaccurate for points at the beginning of the data set.
 
 - **Data Sensitivity:** Sensitive to "noisy" data; small errors in $y$ values can lead to large errors in the derivative.
 
-#### Numerical Differentiation by Backward Interpolation Code
+### Numerical Differentiation by Backward Interpolation Code
 ```cpp
 #include<bits/stdc++.h>
 using namespace std;
@@ -2683,12 +2664,12 @@ int main()
 
 ```
 
-#### Numerical Differentiation by Backward Interpolation Input
+### Numerical Differentiation by Backward Interpolation Input
 ```
 4 0 8 4
 ```
 
-#### Numerical Differentiation by Backward Interpolation Output
+### Numerical Differentiation by Backward Interpolation Output
 ```
 Upper limit: 4
 Lower limit: 0
@@ -2714,33 +2695,33 @@ First derivative using Backward Interpolation f'(p): -0.026492
 
 ## Solution of Numerical Integrations
 
-### Simpson's One-Third Rule
+## Simpson's One-Third Rule
 
-#### Simpson's One-Third Rule Theory
+### Simpson's One-Third Rule Theory
 Simpson’s 1/3 rule is a numerical integration technique based on quadratic interpolation.  The function is approximated by a second-degree polynomial (parabola) over each pair of subintervals.
 
-### Assumptions
+#### Assumptions
 - The interval [a, b] is divided into **n** equal subintervals  
 - **n must be even**  
 - Step size,  $h = (b − a) / n$
 
-### Key Characteristics
+#### Key Characteristics
 - It uses **parabolic arcs** to approximate the curve  
 - Provides **better accuracy than the Trapezoidal rule**  
 - Exact for **polynomials of degree not more than 3**  
 - Error is proportional to the **fourth derivative** of the function  
 
-### Advantages
+#### Advantages
 - It provides higher accuracy for smooth functions  
 - The method is simple to implement
 - It is Widely used in **Engineering and Scientific computation**
 
 
-### Limitations
+#### Limitations
 - The method requires **even number of intervals**
 - The method is not suitable for **discontinuous functions**
 
-#### Simpson's One-Third Rule Code
+### Simpson's One-Third Rule Code
 ```cpp
 #include<bits/stdc++.h>
 using namespace std;
@@ -2790,12 +2771,12 @@ int main()
 }
 ```
 
-#### Simpson's One-Third Rule Input
+### Simpson's One-Third Rule Input
 ```
 0 1 0.25
 ```
 
-#### Simpson's One-Third Rule Output
+### Simpson's One-Third Rule Output
 ```
 Lower Limit: 0
 Upper Limit: 1
@@ -2805,36 +2786,36 @@ Answer: 0.785392
 #### [Back to Contents](#table-of-contents)
 ---
 
-### Simpson's Three-Eighths Rule
+## Simpson's Three-Eighths Rule
 
-#### Simpson's Three-Eighths Rule Theory
+### Simpson's Three-Eighths Rule Theory
 Simpson’s 3/8 rule is a numerical integration technique based on cubic interpolation. The function is approximated by a **third-degree** polynomial over each group of **three subintervals**.
 
-## Assumptions
+#### Assumptions
 - The interval **[a, b]** is divided into **n** equal subintervals  
 - **n must be a multiple of 3**  
 - Step size:  $h = (b − a) / n$
 
-## Key Characteristics
+#### Key Characteristics
 - It uses **cubic curves** to approximate the function.  
 - Provides better accuracy than the **Trapezoidal rule**  
 - Exact for **polynomials of degree not more than 3**  
 - Error is proportional to the **fourth derivative** of the function  
 
-## Advantages
+#### Advantages
 - This can provide better approximation for functions where cubic terms are significant.
 - More accurate than Simpson’s 1/3 rule for some functions  
 - Suitable when the number of subintervals is a multiple of 3  
 - Simple and systematic implementation  
 
-## Limitations
+#### Limitations
 - Requires the number of intervals to be a **multiple of 3** 
 - **Less Efficient** than Simpson's 1/3 rule 
 - Slightly more computational work than Simpson’s 1/3 rule  
 - Not suitable for **discontinuous functions**
 
 
-#### Simpson's Three-Eighths Rule Code
+### Simpson's Three-Eighths Rule Code
 ```cpp
 #include<bits/stdc++.h>
 using namespace std;
@@ -2884,12 +2865,12 @@ int main()
 }
 ```
 
-#### Simpson's Three-Eighths Rule Input
+### Simpson's Three-Eighths Rule Input
 ```
 0 4.5 0.5
 ```
 
-#### Simpson's Three-Eighths Rule Output
+### Simpson's Three-Eighths Rule Output
 ```
 Lower Limit: 0
 Upper Limit: 4.5
