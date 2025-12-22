@@ -1,4 +1,4 @@
-
+# Numerical Methods Console Application
 ## Project Overview
 This repository contains a curated collection of **classical numerical methods implemented in C++**, designed for clarity, correctness, and academic use. Each algorithm is accompanied by concise theoretical notes, sample inputs, and generated outputs, making the project suitable for learning, revision, and reference. The implementations focus on **fundamental numerical analysis techniques**.
 
