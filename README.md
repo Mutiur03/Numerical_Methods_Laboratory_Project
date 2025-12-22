@@ -27,7 +27,7 @@ This repository contains a curated collection of **classical numerical methods i
 | **Root Finding (Bracketed)** | Bisection, False Position | Locate roots where function changes sign; guaranteed convergence | Function expression, interval $([a, b])$ where $(f(a)f(b)<0)$ |
 | **Root Finding (Open / Iterative)** | Secant, Newton–Raphson | Rapid convergence; sensitive to initial guesses | Function and derivative (Newton); initial guess(es) for iterative method |
 | **Interpolation** | Newton Forward, Newton Backward, Divided Difference | Predict values between known points; forward/backward for start/end points, divided difference for uneven spacing | Tabulated data $(x_i, y_i)$ step size relevant for forward/backward |
-| **Differentiation** | Forward Difference, Backward Difference | Estimate derivatives when analytic form is unknown | Tabulated $y(x)$ values; requires uniform spacing \(h\) |
+| **Differentiation** | Forward Difference, Backward Difference | Estimate derivatives when analytic form is unknown | Tabulated $y(x)$ values; requires uniform spacing $h$ |
 | **Integration** | Simpson’s $1/3$, Simpson’s $3/8$ | Approximate definite integrals; choose method based on number of intervals | Function $f(x)$, integration limits $([a, b])$, number of intervals $(n)$ |
 | **ODE Solvers** | Runge–Kutta $(RK4)$ | Solve initial value problems; Euler for simplicity, RK4 for higher accuracy | Initial condition $(x_0, y_0)$, step size $(h)$, target $(x_n)$ |
 | **Curve Fitting / Regression** | Least Squares (Linear, Transcendental, Polynomial) | Fit a model to observed data; transform data if nonlinear | Data points $(x_i, y_i)$ compute coefficients minimizing error |
@@ -579,26 +579,26 @@ Output: Inconsistent system (no solutions)
 
 ## LU Decomposition Method
 
-### LU Decomposition Theory
-LU Decomposition is a numerical technique used to **solve systems of linear equations** \(Ax = b\). It factors a square matrix \(A\) into the product of a **lower triangular matrix** \(L\) and an **upper triangular matrix** \(U\), such that:
 
-\[
-A = L .U]
+### LU Decomposition Theory
+LU Decomposition is a numerical technique used to **solve systems of linear equations** $Ax = b$. It factors a square matrix $A$ into the product of a **lower triangular matrix** $L$ and an **upper triangular matrix** $U$, such that:
+
+$[
+A = L .U]$
 
 This factorization simplifies solving linear systems and computing determinants or inverses.
 
 #### Assumptions
-- Matrix \(A\) is **square** (n × n).  
-- \(A\) is **non-singular** (i.e., has a non-zero determinant).  
+- Matrix $A$ is **square** $(n×n)$.  
+- $A$ is **non-singular** (i.e., has a non-zero determinant).  
 - Partial pivoting may be required if zero or small pivot elements occur.  
 
 #### Key Characteristics
-- Decomposes \(A\) into **L (lower triangular)** and **U (upper triangular)** matrices.  
-- Once decomposed, solving \(Ax = b\) reduces to:  
-  1. Solve \(Ly = b\) using forward substitution.  
-  2. Solve \(Ux = y\) using backward substitution.  
-- Can also be used to compute the **determinant**: \(\det(A) = \prod_{i} U_{ii}\).  
-- More efficient than Gaussian elimination when solving multiple systems with the same \(A\).  
+- Decomposes $A$ into **L (lower triangular)** and **U (upper triangular)** matrices.  
+- Once decomposed, solving $Ax = b$ reduces to:  
+  1. Solve $Ly = b$ using forward substitution.  
+  2. Solve $Ux = y$ using backward substitution.  
+- More efficient than Gaussian elimination when solving multiple systems with the same $A$.  
 
 #### Advantages
 - Reduces computational effort for multiple right-hand sides.  
@@ -608,7 +608,10 @@ This factorization simplifies solving linear systems and computing determinants 
 
 #### Limitations
 - Requires **square matrices**; not directly applicable to non-square systems.  
-- Can fail or produce large e
+- Can fail or produce large errors if the matrix is **singular** or nearly singular.  
+- Implementation becomes complex if pivoting is needed.  
+- More memory intensive compared to **simple Gaussian elimination** for small systems.
+
 
 
 ### LU Decomposition Code
@@ -736,26 +739,23 @@ Unique
 ## Matrix Inversion
 
 ### Matrix Inversion Theory
-Matrix Inversion is a numerical technique used to find the **inverse** of a square matrix \(A\), denoted as \(A^{-1}\), such that:
+Matrix Inversion is a numerical technique used to find the **inverse** of a square matrix $A$, denoted as $A^{-1}$, such that:
 
-\[
+$[
 A . A^{-1} = I
-\]
+$]
 
-where \(I\) is the identity matrix. The inverse is useful for solving linear systems, computing determinants, and various applications in engineering and scientific computations.
+where $I$ is the identity matrix. The inverse is useful for solving linear systems, computing determinants, and various applications in engineering and scientific computations.
 
 #### Assumptions
-- The matrix \(A\) is **square** (n × n).  
-- \(A\) is **non-singular** (i.e., \(det(A) not equal to 0\)).  
-- The elements of \(A\) are numeric and well-defined.  
+- The matrix $A$ is **square** (n × n).  
+- $A$ is **non-singular**.  
+- The elements of $A$ are numeric and well-defined.  
 
 #### Key Characteristics
 - Can be computed using **adjoint and determinant** or **Gauss-Jordan elimination**.  
-- Involves calculation of **cofactor matrix**, **adjugate matrix**, and division by the determinant:
-
-   A^(-1)=1/det(A)​⋅adj(A)
-
-- Useful in solving \(Ax = b\) as \(x = A^{-1} b\).  
+- Involves calculation of **cofactor matrix**, **adjugate matrix**, and division by the determinant.
+- Useful in solving $Ax = b$ as $x = A^{-1} b$.  
 - Computational complexity increases rapidly with matrix size (O(n³) for standard methods).  
 
 #### Advantages
@@ -905,10 +905,10 @@ int main()
 ## Bisection Method
 
 ### Bisection Theory
-The Bisection Method is a numerical technique for finding the roots of a nonlinear equation \(f(x) = 0\). It is based on the **Intermediate Value Theorem**, which states that if a continuous function changes sign over an interval, there exists at least one root within that interval.
+The Bisection Method is a numerical technique for finding the roots of a nonlinear equation $f(x) = 0$. It is based on the **Intermediate Value Theorem**, which states that if a continuous function changes sign over an interval, there exists at least one root within that interval.
 
 #### Assumptions
-- The function \(f(x)\) is continuous on the interval \([a, b]\).  
+- The function $f(x)$ is continuous on the interval $[a, b]$.  
 - The interval can be repeatedly halved to approximate the root.  
 
 #### Key Characteristics
@@ -996,15 +996,15 @@ int main()
 
 ## False Position Method
 ### False Position Theory
-The False Position Method, also called **Regula Falsi**, is a numerical technique for finding the roots of a nonlinear equation \(f(x) = 0\). It is based on the **Intermediate Value Theorem** and uses **linear interpolation** to approximate the root within a bracketing interval.
+The False Position Method, also called **Regula Falsi**, is a numerical technique for finding the roots of a nonlinear equation $f(x) = 0$. It is based on the **Intermediate Value Theorem** and uses **linear interpolation** to approximate the root within a bracketing interval.
 
 #### Assumptions
-- The function \(f(x)\) is **continuous** on the interval \([a, b]\).   
-- The root lies somewhere within the interval \([a, b]\).  
+- The function $f(x)$ is **continuous** on the interval $[a, b]$.   
+- The root lies somewhere within the interval $[a, b]$.  
 
 #### Key Characteristics
 - Uses a **straight line connecting the endpoints** of the interval to approximate the root.  
-- Iteratively updates the interval by replacing the endpoint that has the same sign as \(f(c)\).  
+- Iteratively updates the interval by replacing the endpoint that has the same sign as $f(c)$.  
 - Convergence is generally faster than the Bisection Method but slower than Newton-Raphson for well-behaved functions.  
 - Guarantees that the root remains **bracketed** in each iteration.  
 
@@ -1097,12 +1097,12 @@ int main()
 
 ## Secant Method
 ### Secant Theory
-The Secant Method is a numerical technique for finding the roots of a nonlinear equation \(f(x) = 0\). It is an iterative method that approximates the derivative using two successive points, rather than requiring the exact derivative as in Newton-Raphson method.
+The Secant Method is a numerical technique for finding the roots of a nonlinear equation $f(x) = 0$. It is an iterative method that approximates the derivative using two successive points, rather than requiring the exact derivative as in Newton-Raphson method.
 
 #### Assumptions
-- Two initial approximations \(x_0\) and \(x_1\) are given near the root.  
-- The function \(f(x)\) is continuous in the interval containing the root.  
-- The denominator \(f(x_1) - f(x_0)\) is non-zero during iterations.
+- Two initial approximations $x_0$ and $x_1$ are given near the root.  
+- The function $f(x)$ is continuous in the interval containing the root.  
+- The denominator $f(x_1) - f(x_0)$ is non-zero during iterations.
 
 #### Key Characteristics
 - Uses **linear interpolation** to approximate the root.  
@@ -1175,12 +1175,12 @@ Root = 0.607102
 ## Newton Raphson Method
 
 ### Newton Raphson Theory
-The Newton-Raphson Method is a numerical technique for finding the roots of a nonlinear equation \(f(x) = 0\). It is an **iterative method** that uses the derivative of the function to approximate the root with a tangent line at each iteration.
+The Newton-Raphson Method is a numerical technique for finding the roots of a nonlinear equation $f(x) = 0$. It is an **iterative method** that uses the derivative of the function to approximate the root with a tangent line at each iteration.
 
 #### Assumptions
-- The function \(f(x)\) is **continuous** and differentiable in the interval containing the root.  
-- An initial approximation \(x_0\) is chosen close to the actual root.  
-- The derivative \(f'(x)\) is **non-zero** near the root.
+- The function $f(x)$ is **continuous** and differentiable in the interval containing the root.  
+- An initial approximation $x_0$ is chosen close to the actual root.  
+- The derivative $f'(x)$ is **non-zero** near the root.
 
 #### Key Characteristics 
 
@@ -1194,7 +1194,7 @@ The Newton-Raphson Method is a numerical technique for finding the roots of a no
 - Widely used in scientific and engineering computations for root-finding.  
 
 #### Limitations
-- Requires computation of the derivative \(f'(x)\).  
+- Requires computation of the derivative $f'(x)$.  
 - Convergence is **not guaranteed** if the initial guess is poor.  
 - May fail or diverge for functions with flat slopes or multiple roots near the initial guess.  
 - Not suitable for discontinuous or non-differentiable functions.
@@ -2334,7 +2334,7 @@ The Runge–Kutta methods are a family of single-step numerical techniques for s
 #### Key characteristics
 - Single-step method: each new value uses only the current point.
 - Higher-order accuracy achieved by combining multiple stage slopes within a step.
-- Common variants: RK2 (midpoint/Heun) and RK4 (classical fourth-order).
+- Common variant : RK4 (classical fourth-order).
 
 #### Advantages
 - Good accuracy per step without needing derivatives beyond $f$.
